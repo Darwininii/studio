@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import type QRCodeStyling from 'qr-code-styling';
 import type { Options as QrOptions } from 'qr-code-styling';
-import { suggestQrCodeStyles } from '@/ai/flows/suggest-qr-code-styles';
 import { useToast } from "@/hooks/use-toast"
 
 import { Button } from '@/components/ui/button';
@@ -28,7 +27,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ColorPicker } from './color-picker';
-import { Palette, Shapes, Image as ImageIcon, ShieldCheck, Download, Sparkles, Info, Loader2 } from 'lucide-react';
+import { Palette, Shapes, Image as ImageIcon, ShieldCheck, Download, Info } from 'lucide-react';
 
 type DotType = QrOptions['dotsOptions']['type'];
 type CornerSquareType = QrOptions['cornersSquareOptions']['type'];
@@ -76,7 +75,6 @@ export function QrCodeGenerator() {
   const [errorCorrection, setErrorCorrection] = useState<ErrorCorrectionLevel>('H');
   const [downloadFormat, setDownloadFormat] = useState<'svg' | 'png' | 'jpeg' | 'webp'>('png');
 
-  const [isAiLoading, setIsAiLoading] = useState(false);
   const { toast } = useToast();
 
   const qrRef = useRef<HTMLDivElement>(null);
@@ -152,60 +150,6 @@ export function QrCodeGenerator() {
     });
   };
 
-  const handleSuggest = async () => {
-    if (!content) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Por favor, introduce contenido para sugerir estilos.",
-      });
-      return;
-    }
-    setIsAiLoading(true);
-    try {
-      const result = await suggestQrCodeStyles({ content });
-
-      const errorCorrectionMap: { [key: string]: ErrorCorrectionLevel } = {
-        low: 'L',
-        medium: 'M',
-        quartile: 'Q',
-        high: 'H',
-      };
-      const mappedErrorCorrection = errorCorrectionMap[result.suggestedErrorCorrectionLevel] || 'H';
-      
-      const suggestedDotStyle = result.suggestedDotStyle === 'classic' ? 'classy' : result.suggestedDotStyle;
-
-      setDotColor(result.suggestedColors.dotColor);
-      setBackgroundColor(result.suggestedColors.backgroundColor);
-      setCornerColor(result.suggestedColors.cornerColor);
-      setDotStyle(suggestedDotStyle as DotType);
-      setCornerStyle(result.suggestedCornerStyleFrame as CornerSquareType);
-      setCornerDotStyle(result.suggestedCornerStyleDot as CornerDotType);
-      
-      if (result.suggestedLogoIntegration.addLogo) {
-        setLogoSize(result.suggestedLogoIntegration.logoSize);
-        setLogoMargin(result.suggestedLogoIntegration.logoMargin);
-        setHidePoints(result.suggestedLogoIntegration.hidePointsBehindLogo);
-      }
-      
-      setErrorCorrection(mappedErrorCorrection);
-      
-      toast({
-        title: "Estilos Sugeridos Aplicados",
-        description: "¡La IA ha rediseñado tu código QR!",
-      });
-    } catch (error) {
-      console.error("AI style suggestion failed:", error);
-      toast({
-        variant: "destructive",
-        title: "Error de IA",
-        description: "No se pudieron sugerir estilos. Inténtalo de nuevo.",
-      });
-    } finally {
-      setIsAiLoading(false);
-    }
-  };
-
   const renderTooltip = (text: string) => (
     <TooltipProvider>
       <Tooltip>
@@ -248,10 +192,6 @@ export function QrCodeGenerator() {
             <CardContent className="p-6">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-2xl font-semibold">Opciones de Diseño</h2>
-                <Button onClick={handleSuggest} disabled={isAiLoading} size="sm">
-                  {isAiLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                  Sugerir Estilos
-                </Button>
               </div>
               <Accordion type="multiple" defaultValue={['item-1', 'item-2']} className="w-full">
                 <AccordionItem value="item-1">
