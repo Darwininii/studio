@@ -20,6 +20,17 @@ export function Header() {
                 <a href="#faq">Preguntas Frecuentes</a>
               </Button>
             </li>
+            <li>
+              <Button variant="link" asChild>
+                <a
+                  href="https://darwinini-dev.onrender.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Contáctame
+                </a>
+              </Button>
+            </li>
           </ul>
         </nav>
         <Sheet>
@@ -42,6 +53,14 @@ export function Header() {
                 className="text-lg font-medium text-foreground hover:text-primary"
               >
                 Preguntas Frecuentes
+              </a>
+              <a
+                href="https://darwinini-dev.onrender.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg font-medium text-foreground hover:text-primary"
+              >
+                Contáctame
               </a>
             </div>
           </SheetContent>
