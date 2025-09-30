@@ -289,7 +289,7 @@ export function QrCodeGenerator() {
                         <Label htmlFor="fmt-webp" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="webp" id="fmt-webp" className="sr-only"/>WEBP</Label>
                     </RadioGroup>
                   </div>
-                  <Button onClick={handleDownload} className="w-full text-lg h-12">Descargar Código QR</Button>
+                  <Button onClick={handleDownload} className="w-full text-lg h-12 transition-transform hover:-translate-y-1">Descargar Código QR</Button>
               </CardContent>
             </Card>
           </div>
@@ -298,3 +298,5 @@ export function QrCodeGenerator() {
     </section>
   );
 }
+
+    
