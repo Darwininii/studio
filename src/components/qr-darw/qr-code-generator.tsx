@@ -171,9 +171,10 @@ export function QrCodeGenerator() {
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Tu Generador de Códigos QR
+            Generador de QR
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
+          <h2 className="mt-4 text-2xl font-medium text-muted-foreground">Realizado por Darwinini</h2>
+          <p className="mt-6 text-lg text-muted-foreground sm:text-xl">
             Crea códigos QR únicos y personalizados en segundos. Añade tu logo, elige colores, formas y descárgalo en alta calidad. Sin anuncios, sin registros, para siempre.
           </p>
         </div>
