@@ -36,7 +36,7 @@ export function FeaturesSection() {
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
-            <Card key={feature.title} className="text-center bg-card hover:shadow-lg transition-shadow">
+            <Card key={feature.title} className="text-center bg-card hover:shadow-lg transition-all hover:-translate-y-2">
               <CardHeader>
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                   {feature.icon}
