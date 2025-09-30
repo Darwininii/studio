@@ -239,7 +239,7 @@ export function QrCodeGenerator() {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Pega tu URL o escribe el texto que quieres en tu QR"
-              className="h-12 text-center"
+              className="h-14 text-lg text-center shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             />
         </div>
 
