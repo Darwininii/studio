@@ -190,7 +190,7 @@ export function QrCodeGenerator() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-8">
           <Card className="bg-card">
             <CardContent className="p-6">
-              <div className="flex justify-between items-center mb-4">
+              <div className="flex justify-center sm:justify-between items-center mb-4">
                 <h2 className="text-2xl font-semibold">Opciones de Diseño</h2>
               </div>
               <Accordion type="multiple" defaultValue={['item-1', 'item-2']} className="w-full">
