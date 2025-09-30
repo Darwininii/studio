@@ -26,7 +26,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-16 sm:py-24 bg-background">
+    <section id="features" className="py-16 sm:py-24 bg-transparent">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Un generador de QR pensado para todos</h2>
