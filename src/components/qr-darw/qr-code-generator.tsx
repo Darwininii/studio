@@ -28,6 +28,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ColorPicker } from './color-picker';
 import { Palette, Shapes, Image as ImageIcon, ShieldCheck, Download, Info } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type DotType = QrOptions['dotsOptions']['type'];
 type CornerSquareType = QrOptions['cornersSquareOptions']['type'];
@@ -163,6 +164,8 @@ export function QrCodeGenerator() {
     </TooltipProvider>
   );
 
+  const formatOptions = ['svg', 'png', 'jpeg', 'webp'] as const;
+
   return (
     <section id="generator" className="py-16 sm:py-24">
       <div className="container mx-auto px-4">
@@ -220,8 +223,7 @@ export function QrCodeGenerator() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="corner-dot-style">Estilo de Esquinas (Punto)</Label>
-                      <Select value={cornerDotStyle} onValueChange={(v) => setCornerDotStyle(v as CornerDotType)}>
+                      <Label htmlFor="corner-dot-style">Estilo de Esquinas (Punto)</Label>                      <Select value={cornerDotStyle} onValueChange={(v) => setCornerDotStyle(v as CornerDotType)}>
                         <SelectTrigger id="corner-dot-style"><SelectValue /></SelectTrigger>
                         <SelectContent>{cornerDotStyleOptions.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}</SelectContent>
                       </Select>
@@ -282,11 +284,30 @@ export function QrCodeGenerator() {
                   <h3 className="text-lg font-medium flex items-center gap-2 justify-center sm:justify-start"><Download className="h-5 w-5"/>Descargar</h3>
                   <div className="space-y-2">
                     <Label>Formato</Label>
-                    <RadioGroup defaultValue="png" value={downloadFormat} onValueChange={(v) => setDownloadFormat(v as 'svg' | 'png' | 'jpeg' | 'webp')} className="flex flex-wrap gap-2">
-                        <Label htmlFor="fmt-svg" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="svg" id="fmt-svg" className="sr-only"/>SVG</Label>
-                        <Label htmlFor="fmt-png" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="png" id="fmt-png" className="sr-only"/>PNG</Label>
-                        <Label htmlFor="fmt-jpeg" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="jpeg" id="fmt-jpeg" className="sr-only"/>JPEG</Label>
-                        <Label htmlFor="fmt-webp" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="webp" id="fmt-webp" className="sr-only"/>WEBP</Label>
+                    <RadioGroup
+                      value={downloadFormat}
+                      onValueChange={(v) => setDownloadFormat(v as any)}
+                      className="flex flex-wrap gap-2"
+                    >
+                      {formatOptions.map((format) => (
+                        <Label
+                          key={format}
+                          htmlFor={`fmt-${format}`}
+                          className={cn(
+                            'border rounded-md p-2 px-3 text-sm cursor-pointer transition-colors',
+                            downloadFormat === format
+                              ? 'bg-primary text-primary-foreground border-primary'
+                              : 'hover:bg-accent'
+                          )}
+                        >
+                          <RadioGroupItem
+                            value={format}
+                            id={`fmt-${format}`}
+                            className="sr-only"
+                          />
+                          {format.toUpperCase()}
+                        </Label>
+                      ))}
                     </RadioGroup>
                   </div>
                   <Button onClick={handleDownload} className="w-full text-lg h-12 transition-transform hover:-translate-y-1">Descargar Código QR</Button>
