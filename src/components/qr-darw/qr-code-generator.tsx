@@ -62,7 +62,7 @@ const errorCorrectionOptions: { value: ErrorCorrectionLevel; label: string }[] =
 ];
 
 export function QrCodeGenerator() {
-  const [content, setContent] = useState('https://qr-darw.com');
+  const [content, setContent] = useState('');
   const [dotColor, setDotColor] = useState('#E44D26');
   const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
   const [cornerColor, setCornerColor] = useState('#E44D26');
