@@ -282,7 +282,7 @@ export function QrCodeGenerator() {
                   <h3 className="text-lg font-medium flex items-center gap-2 justify-center sm:justify-start"><Download className="h-5 w-5"/>Descargar</h3>
                   <div className="space-y-2">
                     <Label>Formato</Label>
-                    <RadioGroup defaultValue="png" value={downloadFormat} onValueChange={(v) => setDownloadFormat(v as 'svg' | 'png' | 'jpeg' | 'webp')} className="flex space-x-2">
+                    <RadioGroup defaultValue="png" value={downloadFormat} onValueChange={(v) => setDownloadFormat(v as 'svg' | 'png' | 'jpeg' | 'webp')} className="flex flex-wrap gap-2">
                         <Label htmlFor="fmt-svg" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="svg" id="fmt-svg" className="sr-only"/>SVG</Label>
                         <Label htmlFor="fmt-png" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="png" id="fmt-png" className="sr-only"/>PNG</Label>
                         <Label htmlFor="fmt-jpeg" className="border rounded-md p-2 px-3 text-sm has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:border-primary cursor-pointer"><RadioGroupItem value="jpeg" id="fmt-jpeg" className="sr-only"/>JPEG</Label>
