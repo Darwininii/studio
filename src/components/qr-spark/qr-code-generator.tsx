@@ -279,7 +279,7 @@ export function QrCodeGenerator() {
             </Card>
             <Card className="bg-card">
               <CardContent className="p-6 space-y-4">
-                  <h3 className="text-lg font-medium flex items-center gap-2"><Download className="h-5 w-5"/>Descargar</h3>
+                  <h3 className="text-lg font-medium flex items-center gap-2 justify-center sm:justify-start"><Download className="h-5 w-5"/>Descargar</h3>
                   <div className="space-y-2">
                     <Label>Formato</Label>
                     <RadioGroup defaultValue="png" value={downloadFormat} onValueChange={(v) => setDownloadFormat(v as 'svg' | 'png' | 'jpeg' | 'webp')} className="flex space-x-2">
