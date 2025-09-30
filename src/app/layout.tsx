@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'QRDraw | Generador de Códigos QR Gratis y Personalizado',
+  title: 'QRDarw | Generador de Códigos QR Gratis y Personalizado',
   description: 'Crea códigos QR personalizados gratis. Añade tu logo, elige colores y formas. Descarga en SVG y PNG en alta calidad. Sin anuncios y sin registros.',
 };
 

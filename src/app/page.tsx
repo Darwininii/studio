@@ -1,9 +1,9 @@
-import { Header } from "@/components/qr-draw/header";
-import { QrCodeGenerator } from "@/components/qr-draw/qr-code-generator";
-import { FeaturesSection } from "@/components/qr-draw/features-section";
-import { FaqSection } from "@/components/qr-draw/faq-section";
-import { MissionSection } from "@/components/qr-draw/mission-section";
-import { Footer } from "@/components/qr-draw/footer";
+import { Header } from "@/components/qr-darw/header";
+import { QrCodeGenerator } from "@/components/qr-darw/qr-code-generator";
+import { FeaturesSection } from "@/components/qr-darw/features-section";
+import { FaqSection } from "@/components/qr-darw/faq-section";
+import { MissionSection } from "@/components/qr-darw/mission-section";
+import { Footer } from "@/components/qr-darw/footer";
 
 export default function Home() {
   return (
