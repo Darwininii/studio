@@ -26,7 +26,7 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-secondary">
+    <section id="faq" className="py-16 sm:py-24" style={{ backgroundColor: '#0f0c29' }}>
       <div className="container mx-auto max-w-4xl px-4">
         <h2 className="text-3xl font-bold text-center tracking-tight sm:text-4xl">
           Preguntas Frecuentes
