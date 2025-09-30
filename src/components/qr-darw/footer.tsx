@@ -4,7 +4,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 bg-transparent border-t">
+    <footer className="py-8 bg-transparent border-t border-black">
       <div className="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
         <Logo />
         <div className="text-center sm:text-right">
