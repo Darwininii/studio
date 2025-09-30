@@ -1,5 +1,7 @@
 import { Logo } from "./logo";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 
 export function Header() {
   return (
@@ -20,6 +22,30 @@ export function Header() {
             </li>
           </ul>
         </nav>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu className="h-6 w-6" />
+              <span className="sr-only">Abrir menú</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right">
+            <div className="flex flex-col gap-4 pt-8">
+              <a
+                href="#features"
+                className="text-lg font-medium text-foreground hover:text-primary"
+              >
+                Características
+              </a>
+              <a
+                href="#faq"
+                className="text-lg font-medium text-foreground hover:text-primary"
+              >
+                Preguntas Frecuentes
+              </a>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );
